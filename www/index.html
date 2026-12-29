@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#071426">
+    <meta name="theme-color" content="#211044">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 
     <title>Margrens Pay</title>
 
@@ -16,52 +16,171 @@
 
         body {
             margin: 0;
-            background: #071426;
-            color: white;
-            font-family: Arial, sans-serif;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
+            font-family: Inter, Arial, sans-serif;
+            color: #ffffff;
             text-align: center;
+            background:
+                radial-gradient(circle at 50% 35%,
+                #493080 0%,
+                #30205e 35%,
+                #211044 75%,
+                #160a30 100%);
+            overflow: hidden;
         }
 
         .loader {
+            width: 100%;
             padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-icon {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 30px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #42e8db, #24a8e9);
+            box-shadow: 0 15px 45px rgba(36, 168, 233, 0.25);
+            transform: rotate(-5deg);
+        }
+
+        .brand-icon svg {
+            width: 65px;
+            height: 65px;
+            transform: rotate(5deg);
         }
 
         .logo {
-            font-size: 32px;
-            font-weight: bold;
-            letter-spacing: 2px;
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: 3px;
         }
 
         .logo span {
-            color: #16c784;
+            color: #43e5dc;
+        }
+
+        .tagline {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c4b7e8;
+            margin-top: 13px;
         }
 
         .loading {
-            margin-top: 25px;
-            color: #aab8ca;
+            margin-top: 55px;
+            font-size: 13px;
+            color: #d0c5e8;
         }
+
+        .loader-line {
+            width: 130px;
+            height: 3px;
+            margin: 18px auto;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-line::after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 100%;
+            background: #43e5dc;
+            border-radius: 10px;
+            animation: loading 1.5s infinite ease-in-out;
+        }
+
+        .footer {
+            margin-top: 65px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #9584b9;
+        }
+
+        @keyframes loading {
+            0% {
+                transform: translateX(-110%);
+            }
+
+            100% {
+                transform: translateX(330%);
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-<div class="loader">
+    <main class="loader">
 
-    <div class="logo">
-        MAR<span>GRENS</span> PAY
-    </div>
+        <div class="brand-icon">
 
-    <p class="loading">
-        Secure payments. Simplified.
-    </p>
+            <svg viewBox="0 0 100 100"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
 
-    <p>Connecting to Margrens Pay...</p>
+                <path d="M18 30 L50 12 L82 30 L82 68 L50 88 L18 68 Z"
+                      stroke="#211044"
+                      stroke-width="7"
+                      stroke-linejoin="round"/>
 
-</div>
+                <path d="M30 42 H67"
+                      stroke="#211044"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+
+                <path d="M58 30 L70 42 L58 54"
+                      stroke="#211044"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <path d="M70 60 H33"
+                      stroke="#211044"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+
+                <path d="M42 48 L30 60 L42 72"
+                      stroke="#211044"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+        <div class="logo">
+            MAR<span>GRENS</span> PAY
+        </div>
+
+        <div class="tagline">
+            Payments without boundaries
+        </div>
+
+        <div class="loading">
+            Connecting to Margrens Pay
+        </div>
+
+        <div class="loader-line"></div>
+
+        <div class="footer">
+            POWERED BY MAR GRENS
+        </div>
+
+    </main>
 
 </body>
 </html>
